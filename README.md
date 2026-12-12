@@ -2,14 +2,77 @@
 
 > **Beryl AX (GL-MT3000)** firmware. Have a **Beryl 7 (GL-MT3600BE)**? Use [NeoPhoenix for the Beryl 7](https://github.com/misal1337/gl-mt3600be-openwrt) instead: the images are not interchangeable.
 
-Open-source firmware for the **GL.iNet Beryl AX (GL-MT3000)** travel router: OpenWrt with a clean, familiar web interface, the same NeoPhoenix as on the Beryl 7. No GL.iNet software and no cloud services: the router contacts only what you turn on.
+Open-source firmware for the **GL.iNet Beryl AX (GL-MT3000)** travel router: OpenWrt with a clean, familiar web interface. No GL.iNet software and no cloud services: the router contacts only what you turn on. Free, with updates from this page's releases.
 
-**Status: in preparation.** The first release will be **1.3**, matching the Beryl 7's version numbers. There is no image to download yet.
+![NeoPhoenix dashboard](docs/screenshots/01-dashboard.png)
+
+<sub>All screenshots use example data: documentation IP addresses, made-up device names and keys, and AT&amp;T and Verizon only as example ISPs.</sub>
+
+## Features
+
+### Dashboard
+- **Your ISP at a glance**: name and logo for every Internet connection, IPv4 and IPv6 addresses, uptime and the link speed of each port
+- **Internet chart** for the last hour, day, week or month: throughput, latency to up to 3 services you pick, packet loss and connections, a line per ISP
+- **Internet health bars**: an hourly bar per connection for the last 31 days, green, yellow or red, grey while the router was off
+- **Speed test** on each connection, **Wake on LAN** for wired devices, monthly data usage
+- Router picture, NeoPhoenix, OpenWrt and Linux kernel versions, and a retro dot-matrix clock in the top bar
+- **Topology** map, **Clients** with device pictures, **Ports** and **Insights**
+
+### Internet
+- **Multi-WAN failover** across the WAN port, the Wi-Fi repeater and USB tethering: order them with WAN Priority, and the dashboard follows
+- **Hotel Wi-Fi repeater** with captive-portal login pages, shared with every device; saved networks join automatically
+- **Internet over USB**: Android and iPhone tethering, 4G/5G modems
+- **USB Ethernet adapters** (1G to 10G: Realtek, ASIX, Aquantia and more) become extra LAN ports when plugged in
+- **Gateway Ports**: each port coloured by its link speed, with its chipset and a speed setting (Auto, or a maximum)
+- **IPv6 Passthrough** on by default, hardware NAT (PPPoE included), Detect MTU, Smart Queues
+- **Router Mode**: Access Point or DMZ
+- **Zapret Unblocking**: opens sites a provider blocks by name, with no VPN and at full speed
+
+### Wi-Fi
+- **Wi-Fi 6 (AX3000: up to 2402 Mbps on 5 GHz)** with OpenWrt's MediaTek driver: DFS channels, 160 MHz, Channel AI to pick the clearest channel
+- Per-network settings: fast roaming (802.11r/k/v), multicast to unicast, MAC filter, IoT mode and a one-click IoT network on 2.4 GHz
+- The Wi-Fi country is set from your Internet location after a reset
+
+### VPN and remote access
+- **Tailscale** (official build): login link or auth key, exit node, subnet routes, Network Check with the nearest relays, Taildrop to a USB drive, updates from the admin console, and a login that can survive a factory reset
+- **AmneziaWG**: import from the Amnezia app; shows the country, server and last handshake
+- **WireGuard** tunnels; **Route All** and **Kill Switch** switches on every VPN, one VPN carrying all traffic at a time
+- **Dynamic DNS** (Cloudflare and more) with **SSL certificates** from Let's Encrypt, ZeroSSL or Google, or your own
+- **WAN Access** to the web page, separately for IPv4 and IPv6
+
+### Network and security
+- **Networks**: LAN, guest and IoT networks, VLANs, and every VPN tunnel by name
+- **CyberSecure**: Region Blocking by country, Parental Controls, Content Filter, encrypted DNS
+- **Policy Engine**: zones, firewall policies and VPN routes
+- **File Sharing** from a USB drive: Samba, DLNA and WebDAV
+
+### Management
+- **One-click firmware updates** from this repository, checked every 6 hours, with optional automatic installs at a set time; or upload a file and choose what to keep
+- **Setup wizard** on first start; country, time zone (automatic from your connection), language and 12- or 24-hour clock
+- Root password with a strength bar, SSH, scheduled restart, LED colour and night mode
+- Full LuCI and a root web terminal (LAN, Tailscale and your DDNS name)
+
+## Screenshots
+
+| | |
+|:-:|:-:|
+| [![Internet](docs/screenshots/02-internet.png)](docs/screenshots/02-internet.png)<br>**Internet**: WAN and Wi-Fi repeater, failover | [![Repeater](docs/screenshots/03-repeater.png)](docs/screenshots/03-repeater.png)<br>**Repeater**: connected at full Wi-Fi speed |
+| [![Tailscale](docs/screenshots/04-tailscale.png)](docs/screenshots/04-tailscale.png)<br>**Tailscale**: devices and nearest relays | [![AmneziaWG](docs/screenshots/05-amneziawg.png)](docs/screenshots/05-amneziawg.png)<br>**AmneziaWG** tunnel |
+| [![Networks](docs/screenshots/06-networks.png)](docs/screenshots/06-networks.png)<br>**Networks** | [![WiFi](docs/screenshots/07-wifi.png)](docs/screenshots/07-wifi.png)<br>**Wi-Fi** |
+| [![Management](docs/screenshots/08-management.png)](docs/screenshots/08-management.png)<br>**Management** | [![Login](docs/screenshots/00-login.png)](docs/screenshots/00-login.png)<br>**Sign in** |
+
+## Install
+
+1. Download `berylax-neophoenix-sysupgrade.bin` from [Releases](../../releases) and check its SHA-256.
+2. From GL.iNet firmware: hold **Reset** while powering on until the LED flashes blue 6 times and turns solid white, set your PC to **192.168.1.2/24**, open **http://192.168.1.1** and upload the file.
+3. Open **https://192.168.8.1** and set a password.
+
+Later updates install from the dashboard. Recovery and going back to GL.iNet firmware: [docs/recovery.md](docs/recovery.md).
 
 ## How this repository works
 
-NeoPhoenix has one source, in the [Beryl 7 repository](https://github.com/misal1337/gl-mt3600be-openwrt). This repository builds the Beryl AX image from it (the branch or tag in `SOURCE`) and holds the Beryl AX releases, so both routers get the same features and the same version numbers. The Beryl AX's dashboard updater looks for its updates here.
+NeoPhoenix has one source, in the [Beryl 7 repository](https://github.com/misal1337/gl-mt3600be-openwrt). This repository builds the Beryl AX image from it (the tag in `SOURCE`) and holds the Beryl AX releases, so both routers get the same features and the same version numbers. The Beryl AX's dashboard updater looks for its updates here.
 
-- [Flashing, recovery and going back to GL.iNet firmware](docs/recovery.md)
+## Credits
 
-Licensed under GPL-2.0, like the source. "Beryl" is a GL.iNet product name, used only to identify the hardware; this project is not affiliated with or endorsed by GL.iNet.
+The web interface is based on Cortex from [g2425g-openwrt](https://github.com/dtechterminal/g2425g-openwrt) (GPL-2.0). Built on [OpenWrt](https://openwrt.org). Licensed under GPL-2.0. "Beryl" is a GL.iNet product name, used only to identify the hardware; not affiliated with GL.iNet, Tailscale, Amnezia or any ISP. Logo: [Phoenix logo concept](https://www.magnific.com/free-vector/phoenix-logo-concept_7335796.htm), designed by Freepik.
