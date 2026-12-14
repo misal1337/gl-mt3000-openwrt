@@ -16,10 +16,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 300
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Source
         run: echo "SOURCE_REF=$(tr -d '[:space:]' < SOURCE)" >> "$GITHUB_ENV"
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           repository: misal1337/gl-mt3600be-openwrt
           ref: ${{ env.SOURCE_REF }}
@@ -90,10 +90,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Source
         run: echo "SOURCE_REF=$(tr -d '[:space:]' < SOURCE)" >> "$GITHUB_ENV"
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           repository: misal1337/gl-mt3600be-openwrt
           ref: ${{ env.SOURCE_REF }}
