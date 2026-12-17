@@ -6,7 +6,7 @@ Open-source firmware for the **GL.iNet Beryl AX (GL-MT3000)** travel router: Ope
 
 ![NeoPhoenix dashboard](docs/screenshots/1-dashboard.png)
 
-<sub>Public addresses and names are blurred or removed. The web interface is the same on both routers: these pictures were taken on a Beryl 7 and adapted to the Beryl AX. ZeroTier, shown in some of them, comes with the next version.</sub>
+<sub>Public addresses and names are blurred or removed. The web interface is the same on both routers: these pictures were taken on a Beryl 7 and adapted to the Beryl AX.</sub>
 
 ## Features
 
