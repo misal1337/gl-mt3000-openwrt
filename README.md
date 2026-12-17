@@ -21,7 +21,7 @@ Open-source firmware for the **GL.iNet Beryl AX (GL-MT3000)** travel router: Ope
 ### Internet
 - **Multi-WAN failover** across the WAN port, the Wi-Fi repeater and USB tethering: order them with WAN Priority, and the dashboard follows
 - **Hotel Wi-Fi repeater** with captive-portal login pages, shared with every device; saved networks join automatically
-- **Internet over USB**: Android and iPhone tethering, 4G/5G modems
+- **Internet over USB**: Android and iPhone tethering, 4G/5G modems, with their model, band and signal shown
 - **USB Ethernet adapters** (1G to 10G: Realtek, ASIX, Aquantia and more) become extra LAN ports when plugged in
 - **Gateway Ports**: each port coloured by its link speed, with its chipset and a speed setting (Auto, or a maximum)
 - **IPv6 Passthrough** on by default, hardware NAT (PPPoE included), Detect MTU, Smart Queues
@@ -36,6 +36,7 @@ Open-source firmware for the **GL.iNet Beryl AX (GL-MT3000)** travel router: Ope
 ### VPN and remote access
 - **Tailscale** (official build): login link or auth key, exit node, subnet routes, Network Check with the nearest relays, Taildrop to a USB drive, updates from the admin console, and a login that can survive a factory reset
 - **AmneziaWG**: import from the Amnezia app; shows the country, server and last handshake
+- **PIA VPN**, **NordVPN** and **Proton VPN**: pick regions or import the provider's files; **OpenVPN** for everyone else
 - **WireGuard** tunnels; **Route All** and **Kill Switch** switches on every VPN, one VPN carrying all traffic at a time
 - **Dynamic DNS** (Cloudflare and more) with **SSL certificates** from Let's Encrypt, ZeroSSL or Google, or your own
 - **WAN Access** to the web page, separately for IPv4 and IPv6
@@ -43,7 +44,7 @@ Open-source firmware for the **GL.iNet Beryl AX (GL-MT3000)** travel router: Ope
 ### Network and security
 - **Networks**: LAN, guest and IoT networks, VLANs, and every VPN tunnel by name
 - **CyberSecure**: Region Blocking by country, Parental Controls, Content Filter, encrypted DNS
-- **Policy Engine**: zones, firewall policies and VPN routes
+- **Policy Engine**: zones, firewall policies, and routes that send chosen devices, addresses or domains through a chosen connection or VPN
 - **File Sharing** from a USB drive: Samba, DLNA and WebDAV
 
 ### Management
