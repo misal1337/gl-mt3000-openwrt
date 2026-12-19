@@ -5,6 +5,8 @@ name: build
 on:
   push:
     tags: [ "v*" ]
+  schedule:
+    - cron: "45 20 * * *" # 02:15 in India
   workflow_dispatch:
 permissions:
   contents: write
@@ -12,7 +14,45 @@ env:
   OPENWRT: "25.12-SNAPSHOT"
   DEVICE: berylax
 jobs:
+  # Every night: has OpenWrt's branch moved, or what we compile? Then the firmware
+  # is built and tested on it, and the work directory saved from main: the only
+  # cache every release tag can use (a tag's own cache is for that tag alone).
+  # So a release compiles only what changed, and an OpenWrt update that breaks
+  # something shows before a release, not in it.
+  check:
+    runs-on: ubuntu-24.04
+    outputs:
+      key: ${{ steps.k.outputs.key }}
+      build: ${{ github.event_name != 'schedule' || steps.have.outputs.cache-hit != 'true' }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Source
+        run: echo "SOURCE_REF=$(tr -d '[:space:]' < SOURCE)" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v5
+        with:
+          repository: misal1337/gl-mt3600be-openwrt
+          ref: ${{ env.SOURCE_REF }}
+          path: src
+      - name: Cache key
+        id: k
+        run: |
+          case $OPENWRT in
+          *-SNAPSHOT) rev=$(curl -fsS --retry 5 --retry-all-errors "https://downloads.openwrt.org/releases/$OPENWRT/targets/mediatek/filogic/version.buildinfo") ;;
+          *) rev=release ;;
+          esac
+          [ -n "$rev" ] || { echo "no OpenWrt revision"; exit 1; }
+          echo "key=work-$OPENWRT-$rev-${WIFI:-own}-${{ hashFiles('src/ci/build.sh', 'src/packages-snapshot/**', 'src/packages/*/Makefile') }}" | tee -a "$GITHUB_OUTPUT"
+      - name: Is there one already?
+        id: have
+        uses: actions/cache/restore@v4
+        with:
+          path: src/work
+          key: ${{ steps.k.outputs.key }}
+          lookup-only: true
+
   firmware:
+    needs: check
+    if: needs.check.outputs.build == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 300
     steps:
@@ -40,22 +80,25 @@ jobs:
             gettext git libncurses-dev libssl-dev python3-setuptools rsync swig unzip zlib1g-dev \
             file wget zstd libelf-dev cmake libjson-c-dev nodejs
       - name: Restore build cache
+        id: cache
         uses: actions/cache/restore@v4
         with:
           path: src/work
-          key: work-${{ env.OPENWRT }}-${{ github.run_id }}
+          key: ${{ needs.check.outputs.key }}
           restore-keys: work-${{ env.OPENWRT }}-
       - name: Build firmware
         # the version stamp is this repository's tag (the same numbers as the Beryl 7's)
         run: |
           [ "$GITHUB_REF_TYPE" = tag ] && export RELEASE="$GITHUB_REF_NAME"
           bash src/ci/build.sh
+      # (from main only: another branch's or a tag's cache is of no use to the next
+      # release, and pushed the useful ones out: 10 GB in all)
       - name: Save build cache
-        if: always()
+        if: success() && github.ref == 'refs/heads/main' && steps.cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
         with:
           path: src/work
-          key: work-${{ env.OPENWRT }}-${{ github.run_id }}
+          key: ${{ needs.check.outputs.key }}
       - name: Upload the build log (failed builds)
         if: failure()
         uses: actions/upload-artifact@v4
