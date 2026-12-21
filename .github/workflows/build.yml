@@ -11,7 +11,7 @@ on:
 permissions:
   contents: write
 env:
-  OPENWRT: "25.12-SNAPSHOT"
+  OPENWRT: "25.12.7"
   DEVICE: berylax
 jobs:
   # Every night: has OpenWrt's branch moved, or what we compile? Then the firmware
