@@ -54,6 +54,14 @@ Open-source firmware for the **GL.iNet Beryl AX (GL-MT3000)** travel router: Ope
 - Root password with a strength bar, SSH, scheduled restart, LED colour and night mode
 - Full LuCI and a root web terminal (LAN, Tailscale and your DDNS name)
 
+## Using both Ethernet ports for LAN
+
+If you need two wired LAN ports while travelling, first connect the router to a Wi-Fi repeater or USB tethering and check that you have Internet access. Unplug the upstream Ethernet cable before switching the port to LAN. Otherwise, the upstream network would be connected directly to your LAN.
+
+From Wi-Fi or the other LAN port, open **Settings → Internet → Gateway Ports**. Change `eth0` (2.5 GbE) from **WAN** to **LAN** and confirm. If the repeater or USB connection drops, you will lose Internet access. To use wired Internet again, select **WAN** on `eth0` before reconnecting the cable.
+
+The 1 GbE port (`eth1`) can also serve as **WAN 2**. Each port remembers its WAN settings and LAN VLAN profile when you switch roles.
+
 ## Screenshots
 
 | | |
