@@ -75,6 +75,10 @@ Later updates install from the dashboard. Recovery and going back to GL.iNet fir
 
 NeoPhoenix has one source, in the [Beryl 7 repository](https://github.com/misal1337/gl-mt3600be-openwrt). This repository builds the Beryl AX image from it (the tag in `SOURCE`) and holds the Beryl AX releases, so both routers get the same features and the same version numbers. The Beryl AX's dashboard updater looks for its updates here.
 
+## Support this project
+
+NeoPhoenix is free and stays free. If it is useful to you, you can [buy me a coffee with PayPal](https://www.paypal.com/paypalme/misal1337). Donations are optional and unlock nothing extra.
+
 ## Credits
 
 The web interface is based on Cortex from [g2425g-openwrt](https://github.com/dtechterminal/g2425g-openwrt) (GPL-2.0). Built on [OpenWrt](https://openwrt.org). Licensed under GPL-2.0. "Beryl" is a GL.iNet product name, used only to identify the hardware; not affiliated with GL.iNet, Tailscale, Amnezia or any ISP. Logo: [Phoenix logo concept](https://www.magnific.com/free-vector/phoenix-logo-concept_7335796.htm), designed by Freepik.
